@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+
+<html lang="ru"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/><meta name="theme-color" content="#263238"/>
+<title>Бриф клиента — дизайн интерьера</title>
+<style>
+:root{--bg:#f4f1ed;--paper:#fff;--ink:#283238;--muted:#6d7779;--accent:#92785f;--line:#e4dfd8;--soft:#f7f5f2}
+*{box-sizing:border-box} html{width:100%;overflow-x:hidden} body{width:100%;overflow-x:hidden} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,Arial,sans-serif}
+header{background:#263238;color:#fff;padding:34px 20px 30px} .head{max-width:900px;margin:auto} .eyebrow{letter-spacing:.18em;font-size:11px;color:#d4c3ae} h1{font-size:clamp(28px,5vw,44px);line-height:1.08;margin:12px 0} header p{color:#e0e5e5;max-width:680px;margin:0}
+.wrap{max-width:900px;margin:22px auto;padding:0 14px 80px} .toolbar{position:sticky;top:0;z-index:5;background:rgba(244,241,237,.97);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:10px 0 12px}
+.progressbox{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px} .bar{height:7px;background:#eee9e2;border-radius:20px;overflow:hidden;flex:1} .bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s} .progressbox small{white-space:nowrap;color:var(--muted)}
+.section{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 3px 14px rgba(38,50,56,.035)} h2{font-size:23px;margin:0 0 16px} h3{font-size:17px;margin:24px 0 12px;color:var(--accent)} .intro{color:var(--muted);font-size:14px;margin:10px 0 18px}
+.q{padding:14px 0;border-bottom:1px solid var(--line)} .q:last-child{border-bottom:0} .q label{display:block;font-weight:600;margin-bottom:9px} .num{color:var(--accent);font-weight:700;margin-right:5px}
+textarea,input[type=text]{width:100%;border:1px solid #d9d3ca;border-radius:10px;padding:12px 13px;font:inherit;color:var(--ink);background:#fff;outline:none} textarea:focus,input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(146,120,95,.12)} textarea{resize:vertical;min-height:64px}
+.checkgroup{padding:14px 0;border-bottom:1px solid var(--line)} .other-answer{display:none;margin-top:10px;padding:12px;background:#fbfaf8;border:1px solid var(--line);border-radius:12px} .other-answer.visible{display:block} .other-answer label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:7px} .other-answer textarea{width:100%;min-height:70px} .group-title{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:10px} .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} .choice{display:flex;gap:9px;align-items:flex-start;padding:10px 11px;background:var(--soft);border:1px solid transparent;border-radius:10px;font-size:14px;cursor:pointer} .choice.selected{border-color:var(--accent);background:#f1ece5} .choice input{accent-color:var(--accent);margin-top:4px;flex-shrink:0}
+.fieldtable{margin:14px 0} .fieldrow{display:grid;grid-template-columns:minmax(150px, .9fr) 1.1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);align-items:center} .fieldrow label{font-size:14px;font-weight:600}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0} button{border:0;border-radius:12px;padding:13px 18px;font:600 14px Arial;cursor:pointer} .primary{background:var(--accent);color:white} .secondary{background:#fff;color:var(--ink);border:1px solid var(--line)} .note{font-size:13px;color:var(--muted);line-height:1.5} .upload{padding:12px;background:var(--soft);border-radius:12px;margin:10px 0} .success{display:none;padding:14px;background:#edf4ee;border:1px solid #cfe0d1;border-radius:12px;margin-top:12px}
+.instruction-list{margin:8px 0 22px;padding:0 0 0 2px;color:var(--ink)}
+.instruction-list ul{list-style-type:square;margin:0;padding-left:23px}
+.instruction-list li{padding:5px 0 5px 3px;font-size:15px;line-height:1.5}
+.instruction-list li::marker{color:#283238;font-size:.8em}
+@media(max-width:620px){.instruction-list{margin:8px 0 18px}.instruction-list ul{padding-left:22px}.instruction-list li{font-size:14px;padding:6px 0}}
+/* Responsive layout: desktop, tablet and phones */
+@media(min-width:1000px){
+  .wrap{max-width:980px;padding-left:22px;padding-right:22px}
+  .section{padding:26px 30px}
+  .q,.checkgroup{padding-top:17px;padding-bottom:17px}
+  .choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .choice{min-height:44px;align-items:center}
+  button{min-height:46px}
+}
+@media(min-width:621px) and (max-width:999px){
+  .wrap{padding-left:20px;padding-right:20px}
+  .section{padding:22px}
+}
+@media(max-width:620px){
+  html{scroll-padding-top:110px}
+  body{font-size:16px;line-height:1.48}
+  header{padding:27px 17px 24px}
+  .head{width:100%}
+  h1{font-size:clamp(27px,8vw,36px);line-height:1.08}
+  header p{font-size:14px}
+  .wrap{width:100%;margin:12px auto 0;padding:0 10px calc(28px + env(safe-area-inset-bottom))}
+  .toolbar{top:0;padding:7px 0 9px}
+  .progressbox{gap:9px;padding:10px 11px;border-radius:12px}
+  .progressbox small{font-size:12px}
+  .section{padding:17px 14px;margin:12px 0;border-radius:14px}
+  h2{font-size:20px;line-height:1.25}
+  h3{font-size:16px;margin:20px 0 9px}
+  .intro{font-size:13px}
+  .q{padding:13px 0}
+  .q label{font-size:15px;line-height:1.4}
+  .choices{grid-template-columns:1fr;gap:7px}
+  .choice{padding:11px 12px;min-height:44px;font-size:14px;line-height:1.35}
+  .choice input{width:18px;height:18px;margin-top:1px}
+  .fieldrow{grid-template-columns:1fr;gap:6px;padding:11px 0}
+  .fieldrow label{font-size:14px}
+  input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],textarea,select{
+    width:100%;max-width:100%;min-width:0;font-size:16px;padding:12px;border-radius:10px
+  }
+  textarea{min-height:88px}
+  .actions{display:grid;grid-template-columns:1fr;gap:9px;margin:17px 0}
+  .actions button,button{width:100%;min-height:48px;padding:13px 14px;font-size:15px}
+  .upload{padding:11px}
+  .upload input[type=file]{max-width:100%;font-size:14px}
+  .other-answer{padding:10px}
+}
+@media(max-width:360px){
+  .wrap{padding-left:7px;padding-right:7px}
+  .section{padding:15px 11px}
+  .progressbox{gap:7px}
+  .progressbox small{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+@media print{body{background:#fff} header{background:#fff;color:#000;padding:10px 0} header p,.eyebrow{color:#555} .toolbar,.actions{display:none} .section{box-shadow:none;break-inside:avoid} textarea{min-height:55px}}
+
+/* Per-question photo and document attachments */
+.question-upload{margin-top:10px;padding:11px 12px;border:1px dashed #c9bfb2;border-radius:11px;background:#fbfaf7}
+.question-upload label{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 12px;border-radius:9px;background:#eee8df;color:#514638;font-size:14px;font-weight:650;cursor:pointer;text-align:center}
+.question-upload input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.question-upload .upload-hint{margin-top:6px;color:var(--muted);font-size:12px}
+.question-upload .upload-files{margin-top:7px;font-size:13px;color:var(--ink);overflow-wrap:anywhere}
+.question-upload .upload-files:empty{display:none}
+@media(max-width:620px){.question-upload{padding:10px}.question-upload label{width:100%;min-height:46px;font-size:14px}}
+
+
+.question-upload .file-pick{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 12px;border-radius:9px;background:#eee8df;color:#514638;font-size:14px;font-weight:650;cursor:pointer;text-align:center;overflow:hidden}
+.question-upload .file-pick input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0.01;font-size:100px;cursor:pointer;z-index:2}
+@media(max-width:620px){.question-upload .file-pick{min-height:50px;width:100%;touch-action:manipulation}}
+@media print{.question-upload{display:none}}
+</style></head>
+<body>
+<header><div class="head"><div class="eyebrow">INTERIOR DESIGN • CLIENT BRIEF</div><h1>Бриф клиента</h1><p>Короткая анкета, которая поможет понять ваш образ жизни, задачи, предпочтения и бюджет — без повторяющихся вопросов.</p></div></header>
+<div class="wrap">
+<div class="toolbar"><div class="progressbox"><strong id="pct">0%</strong><div class="bar"><span id="bar"></span></div><small id="count">0 ответов</small></div></div>
+<form id="briefForm">
+<div class="section">
+<h2>Перед началом</h2>
+<p class="intro">Заполняйте анкету совместно со всеми, кто будет пользоваться пространством. В разделе 01 укажите контактные данные и основную информацию об объекте. Поля, которые к вам не относятся или пока неизвестны, можно оставить пустыми; если нужна помощь, напишите «обсудить с дизайнером». Дату заполнения система зафиксирует автоматически, а служебные данные студии заполнит дизайнер.</p>
+</div>
+<p class="intro">Помогите нам понять ваш образ жизни, привычки и ожидания от будущего интерьера. Чем подробнее ответы, тем точнее проект будет соответствовать вашим задачам.</p>
+<p class="intro">Заполняйте анкету совместно со всеми, кто будет пользоваться пространством и участвовать в принятии решений. Если вопрос пока не имеет ответа, напишите «обсудить с дизайнером». Можно прикладывать фотографии, ссылки, планы и отдельные списки.</p>
+<h3>Как заполнять бриф</h3>
+<p class="intro">Эта анкета помогает собрать исходные данные для планировочного решения, концепции и технической проработки интерьера. Здесь нет «правильных» ответов — важны ваши реальные привычки и приоритеты.</p>
+<div class="instruction-list" aria-label="Рекомендации по заполнению">
+<ul>
+<li>Отмечайте все подходящие варианты.</li>
+<li>В открытых вопросах пишите своими словами.</li>
+<li>Указывайте количество, размеры и частоту использования.</li>
+<li>Прикладывайте фотографии и ссылки на понравившиеся решения.</li>
+<li>Отдельно отмечайте обязательное и желательное.</li>
+<li>Если не знаете ответ — оставьте поле пустым или отметьте «нужна консультация».</li>
+</ul>
+</div>
+<p class="intro">Важно: ответы в брифе фиксируют пожелания заказчика на старте. Технические решения, возможность перепланировки и соответствие нормативным требованиям проверяются дизайнером и профильными специалистами отдельно.</p>
+<section class="section"><h2>01. Контакты и информация об объекте</h2>
+<p class="intro">Заполните контакты и основные сведения об объекте. Если точные данные пока неизвестны, оставьте поле пустым.</p>
+<div class="fieldtable">
+<div class="fieldrow"><label>ФИО заказчика</label><input name="client_name" placeholder="Имя и фамилия (отчество при необходимости)" type="text"/></div>
+<div class="fieldrow"><label>Телефон</label><input name="client_phone" placeholder="+7 ..." type="text"/></div>
+<div class="fieldrow"><label>Электронная почта</label><input name="client_email" placeholder="name@example.com" type="text"/></div>
+<div class="fieldrow"><label>Мессенджер и никнейм</label><input name="client_messenger" placeholder="Например, Telegram: @username" type="text"/></div>
+<div class="fieldrow"><label>Адрес объекта</label><input name="object_address" placeholder="Город, улица, дом, корпус, квартира" type="text"/></div>
+<div class="fieldrow"><label>Общая площадь</label><input name="object_area" placeholder="м², если известна" type="text"/></div>
+<div class="fieldrow"><label>Этаж / этажность</label><input name="object_floor" placeholder="Например, 5 этаж из 12" type="text"/></div>
+<div class="fieldrow"><label>Высота потолков</label><input name="ceiling_height" placeholder="мм или м, если известна" type="text"/></div>
+</div>
+<div class="checkgroup"><div class="group-title">Предпочтительный способ связи — выберите один основной</div><div class="choices">
+<label class="choice"><input name="preferred_contact" type="radio" value="Telegram"/><span>Telegram</span></label>
+<label class="choice"><input name="preferred_contact" type="radio" value="WhatsApp"/><span>WhatsApp</span></label>
+<label class="choice"><input name="preferred_contact" type="radio" value="Телефонный звонок"/><span>Телефонный звонок</span></label>
+<label class="choice"><input name="preferred_contact" type="radio" value="Электронная почта"/><span>Электронная почта</span></label>
+<label class="choice"><input name="preferred_contact" type="radio" value="Личная встреча"/><span>Личная встреча</span></label>
+<label class="choice"><input name="preferred_contact" type="radio" value="Другое"/><span>Другое</span></label>
+</div></div>
+<div class="checkgroup"><div class="group-title">Тип объекта — выберите один вариант</div><div class="choices">
+<label class="choice"><input name="object_type" type="radio" value="Квартира"/><span>Квартира</span></label>
+<label class="choice"><input name="object_type" type="radio" value="Частный дом"/><span>Частный дом</span></label>
+<label class="choice"><input name="object_type" type="radio" value="Таунхаус"/><span>Таунхаус</span></label>
+<label class="choice"><input name="object_type" type="radio" value="Апартаменты"/><span>Апартаменты</span></label>
+<label class="choice"><input name="object_type" type="radio" value="Другое"/><span>Другое</span></label>
+</div></div>
+<div class="checkgroup"><div class="group-title">Стадия / состояние объекта — выберите один вариант</div><div class="choices">
+<label class="choice"><input name="object_condition" type="radio" value="Новостройка без отделки"/><span>Новостройка без отделки</span></label>
+<label class="choice"><input name="object_condition" type="radio" value="Отделка от застройщика"/><span>Отделка от застройщика</span></label>
+<label class="choice"><input name="object_condition" type="radio" value="Вторичное жильё с ремонтом"/><span>Вторичное жильё с ремонтом</span></label>
+<label class="choice"><input name="object_condition" type="radio" value="Строящийся дом"/><span>Строящийся дом</span></label>
+<label class="choice"><input name="object_condition" type="radio" value="Другое"/><span>Другое</span></label>
+</div></div>
+<div class="checkgroup"><div class="group-title">Какие документы и материалы уже есть? Можно отметить несколько вариантов</div><div class="choices">
+<label class="choice"><input name="object_docs" type="checkbox" value="План БТИ / техпаспорт есть"/><span>План БТИ / техпаспорт есть</span></label>
+<label class="choice"><input name="object_docs" type="checkbox" value="План БТИ / техпаспорт заказан"/><span>План БТИ / техпаспорт заказан</span></label>
+<label class="choice"><input name="object_docs" type="checkbox" value="Обмерный план есть"/><span>Обмерный план есть</span></label>
+<label class="choice"><input name="object_docs" type="checkbox" value="Обмерный план требуется выполнить"/><span>Обмерный план требуется выполнить</span></label>
+<label class="choice"><input name="object_docs" type="checkbox" value="План от застройщика есть"/><span>План от застройщика есть</span></label>
+<label class="choice"><input name="object_docs" type="checkbox" value="Фото / видео объекта готовы"/><span>Фото / видео объекта готовы</span></label>
+<label class="choice"><input name="object_docs" type="checkbox" value="Фото / видео будут предоставлены позже"/><span>Фото / видео будут предоставлены позже</span></label>
+<label class="choice"><input name="object_docs" type="checkbox" value="Пока нет документов и материалов"/><span>Пока нет документов и материалов</span></label>
+</div></div>
+<p class="note">Важно: поля с контактами и адресом нужны для организации работы. Если у вас нет электронной почты или какого-либо документа, просто оставьте соответствующее поле пустым. В группах с несколькими вариантами отмечайте только то, что действительно подходит.</p>
+<div class="q"><label for="q_1_1"><span class="num">01.1</span> Есть ли уже выполненные строительные, инженерные или отделочные работы? Какие именно?</label><textarea id="q_1_1" name="q_1.1" placeholder="Ваш ответ..." rows="2"></textarea></div>
+<div class="q"><label for="q_1_2"><span class="num">01.2</span> Есть ли известные особенности объекта: колонны, пилоны, несущие стены, шахты, выступы, нестандартные окна, низкие участки потолка?</label><textarea id="q_1_2" name="q_1.2" placeholder="Ваш ответ..." rows="2"></textarea></div>
+<div class="q"><label for="q_1_3"><span class="num">01.3</span> Прикрепите имеющиеся документы: план БТИ, план застройщика, обмеры, фотографии инженерных выводов и т. п.</label><textarea id="q_1_3" name="q_1.3" placeholder="Ваш ответ..." rows="2"></textarea><div class="question-upload"><label class="file-pick"><span aria-hidden="true">＋</span>Добавить документы и фотографии<input id="upload_q_1_3" name="upload_q_1_3" type="file" multiple accept="image/*,.pdf,.doc,.docx,.jpg,.jpeg,.png,.webp"/></label><div class="upload-hint">План БТИ, обмеры, фото объекта и инженерных выводов</div><div class="upload-files" id="upload_q_1_3_list" aria-live="polite"></div></div></div>
+</section><section class="section"><h2>02. Состав семьи и образ жизни</h2>
+
+<div class="q"><label for="q_2_1"><span class="num">02.1</span> Кто постоянно проживает в объекте? Укажите имя, возраст, родство, профессию / род занятий.</label><textarea id="q_2_1" name="q_2.1" placeholder="Ваш ответ..." rows="2"></textarea></div>
+
+
+<div class="q"><label for="q_2_4"><span class="num">02.2</span> Планируются ли изменения состава семьи в ближайшие 5 лет: рождение детей, переезд родственников, взросление детей, другое?</label><textarea id="q_2_4" name="q_2.4" placeholder="Ваш ответ..." rows="2"></textarea></div>
+<div class="q"><label for="q_2_5"><span class="num">02.3</span> Есть ли домашние животные? Укажите вид, размер, привычки и что необходимо предусмотреть (лежанка, миски, лоток, клетка, аквариум, место для корма).</label><textarea id="q_2_5" name="q_2.5" placeholder="Ваш ответ..." rows="2"></textarea></div>
+
+
+
+<div class="checkgroup"><div class="group-title">Отметьте подходящие варианты</div><div class="choices"><label class="choice"><input name="check_22" type="checkbox" value="Чаще проводим время вместе в общей зоне"/><span>Чаще проводим время вместе в общей зоне</span></label><label class="choice"><input name="check_22" type="checkbox" value="Каждый занимается своими делами в отдельной комнате"/><span>Каждый занимается своими делами в отдельной комнате</span></label><label class="choice"><input name="check_22" type="checkbox" value="Часто приглашаем гостей"/><span>Часто приглашаем гостей</span></label><label class="choice"><input name="check_22" type="checkbox" value="Готовим и едим вместе"/><span>Готовим и едим вместе</span></label><label class="choice"><input name="check_22" type="checkbox" value="Смотрим фильмы / играем в видеоигры"/><span>Смотрим фильмы / играем в видеоигры</span></label><label class="choice"><input name="check_22" type="checkbox" value="Играем в настольные игры"/><span>Играем в настольные игры</span></label><label class="choice"><input name="check_22" type="checkbox" value="Занимаемся спортом дома"/><span>Занимаемся спортом дома</span></label><label class="choice"><input name="check_22" type="checkbox" value="Работаем или учимся дома"/><span>Работаем или учимся дома</span></label><label class="choice"><input name="check_22" type="checkbox" value="Другое"/><span>Другое</span></label></div></div>
+
+
+
+<div class="q"><label for="q_2_11"><span class="num">02.4</span> Есть ли удалённая работа или учёба? Кто, как часто и какое рабочее место необходимо?</label><textarea id="q_2_11" name="q_2.11" placeholder="Ваш ответ..." rows="2"></textarea></div>
+<div class="q"><label for="q_2_12"><span class="num">02.5</span> Принимаете ли гостей с ночёвкой? Как часто, сколько человек и какие спальные места предпочтительны?</label><textarea id="q_2_12" name="q_2.12" placeholder="Ваш ответ..." rows="2"></textarea></div>
+</section><section class="section"><h2>03. Планировка и функциональные зоны</h2>
+<div class="checkgroup"><div class="group-title">Отметьте подходящие варианты</div><div class="choices"><label class="choice"><input name="check_29" type="checkbox" value="Прихожая / холл"/><span>Прихожая / холл</span></label><label class="choice"><input name="check_29" type="checkbox" value="Гардеробная при входе"/><span>Гардеробная при входе</span></label><label class="choice"><input name="check_29" type="checkbox" value="Кухня-гостиная"/><span>Кухня-гостиная</span></label><label class="choice"><input name="check_29" type="checkbox" value="Изолированная кухня"/><span>Изолированная кухня</span></label><label class="choice"><input name="check_29" type="checkbox" value="Изолированная гостиная"/><span>Изолированная гостиная</span></label><label class="choice"><input name="check_29" type="checkbox" value="Столовая зона"/><span>Столовая зона</span></label><label class="choice"><input name="check_29" type="checkbox" value="Основная спальня"/><span>Основная спальня</span></label><label class="choice"><input name="check_29" type="checkbox" value="Гардеробная при спальне"/><span>Гардеробная при спальне</span></label><label class="choice"><input name="check_29" type="checkbox" value="Детская комната"/><span>Детская комната</span></label><label class="choice"><input name="check_29" type="checkbox" value="Две и более детских"/><span>Две и более детских</span></label><label class="choice"><input name="check_29" type="checkbox" value="Гостевая спальня"/><span>Гостевая спальня</span></label><label class="choice"><input name="check_29" type="checkbox" value="Кабинет (отдельная комната)"/><span>Кабинет (отдельная комната)</span></label><label class="choice"><input name="check_29" type="checkbox" value="Рабочее место в общей комнате"/><span>Рабочее место в общей комнате</span></label><label class="choice"><input name="check_29" type="checkbox" value="Совмещённый санузел"/><span>Совмещённый санузел</span></label><label class="choice"><input name="check_29" type="checkbox" value="Раздельный санузел"/><span>Раздельный санузел</span></label><label class="choice"><input name="check_29" type="checkbox" value="Постирочная / хозяйственная"/><span>Постирочная / хозяйственная</span></label><label class="choice"><input name="check_29" type="checkbox" value="Кладовая"/><span>Кладовая</span></label><label class="choice"><input name="check_29" type="checkbox" value="Спортивная зона"/><span>Спортивная зона</span></label><label class="choice"><input name="check_29" type="checkbox" value="Библиотека"/><span>Библиотека</span></label><label class="choice"><input name="check_29" type="checkbox" value="Балкон / лоджия как функциональная зона"/><span>Балкон / лоджия как функциональная зона</span></label><label class="choice"><input name="check_29" type="checkbox" value="Другое"/><span>Другое</span></label></div></div>
+<div class="q"><label for="q_3_1"><span class="num">03.1</span> Какие помещения обязательны, а от каких можно отказаться при нехватке площади?</label><textarea id="q_3_1" name="q_3.1" placeholder="Ваш ответ..." rows="2"></textarea></div>
+<div class="q"><label for="q_3_2"><span class="num">03.2</span> Какие зоны желательно объединить, а какие обязательно изолировать? Например, кухня и гостиная, спальня и кабинет.</label><textarea id="q_3_2" name="q_3.2" placeholder="Ваш ответ..." rows="2"></textarea></div>
+
+
+<div class="q"><label for="q_3_5"><span class="num">03.3</span> Есть ли собственное видение планировки? Можно приложить схему от руки или отметить зоны на плане.</label><textarea id="q_3_5" name="q_3.5" placeholder="Ваш ответ..." rows="2"></textarea><div class="question-upload"><label class="file-pick"><span aria-hidden="true">＋</span>Добавить схему или фото плана<input id="upload_q_3_5" name="upload_q_3_5" type="file" multiple accept="image/*,.pdf,.doc,.docx,.jpg,.jpeg,.png,.webp"/></label><div class="upload-hint">Можно выбрать фото схемы от руки или загрузить план и отметить на нём зоны</div><div class="upload-files" id="upload_q_3_5_list" aria-live="polite"></div></div></div>
+
+<div class="checkgroup"><div class="group-title">Отметьте подходящие варианты</div><div class="choices"><label class="choice"><input name="check_36" type="checkbox" value="Максимум открытого пространства"/><span>Максимум открытого пространства</span></label><label class="choice"><input name="check_36" type="checkbox" value="Больше изолированных комнат"/><span>Больше изолированных комнат</span></label><label class="choice"><input name="check_36" type="checkbox" value="Больше мест хранения"/><span>Больше мест хранения</span></label><label class="choice"><input name="check_36" type="checkbox" value="Больше свободного пространства"/><span>Больше свободного пространства</span></label><label class="choice"><input name="check_36" type="checkbox" value="Широкие проходы и минимум дверей"/><span>Широкие проходы и минимум дверей</span></label><label class="choice"><input name="check_36" type="checkbox" value="Раздвижные / скрытые двери"/><span>Раздвижные / скрытые двери</span></label><label class="choice"><input name="check_36" type="checkbox" value="Кухня должна быть изолирована"/><span>Кухня должна быть изолирована</span></label><label class="choice"><input name="check_36" type="checkbox" value="Спальни должны быть максимально приватными"/><span>Спальни должны быть максимально приватными</span></label><label class="choice"><input name="check_36" type="checkbox" value="Готовы рассмотреть перепланировку"/><span>Готовы рассмотреть перепланировку</span></label><label class="choice"><input name="check_36" type="checkbox" value="Перепланировка нежелательна"/><span>Перепланировка нежелательна</span></label></div></div>
+<div class="q"><label for="q_3_6"><span class="num">03.4</span> Какие существующие элементы обязательно сохранить (стены, двери, окна, радиаторы, мебель, техника)?</label><textarea id="q_3_6" name="q_3.6" placeholder="Ваш ответ..." rows="2"></textarea></div>
+</section><section class="section"><h2>04. Эстетика и визуальные предпочтения</h2>
+<div class="q"><label for="q_4_1"><span class="num">04.1</span> Какие стили или направления вам близки? Название можно указать приблизительно.</label><textarea id="q_4_1" name="q_4.1" placeholder="Ваш ответ..." rows="2"></textarea></div>
+<div class="checkgroup"><div class="group-title">Отметьте подходящие варианты</div><div class="choices"><label class="choice"><input name="check_40" type="checkbox" value="Современный минимализм"/><span>Современный минимализм</span></label><label class="choice"><input name="check_40" type="checkbox" value="Japandi"/><span>Japandi</span></label><label class="choice"><input name="check_40" type="checkbox" value="Скандинавский"/><span>Скандинавский</span></label><label class="choice"><input name="check_40" type="checkbox" value="Неоклассика"/><span>Неоклассика</span></label><label class="choice"><input name="check_40" type="checkbox" value="Современная классика"/><span>Современная классика</span></label><label class="choice"><input name="check_40" type="checkbox" value="Лофт"/><span>Лофт</span></label><label class="choice"><input name="check_40" type="checkbox" value="Mid-century"/><span>Mid-century</span></label><label class="choice"><input name="check_40" type="checkbox" value="Эклектика"/><span>Эклектика</span></label><label class="choice"><input name="check_40" type="checkbox" value="Классика"/><span>Классика</span></label><label class="choice"><input name="check_40" type="checkbox" value="Ар-деко"/><span>Ар-деко</span></label><label class="choice"><input name="check_40" type="checkbox" value="Органический / природный"/><span>Органический / природный</span></label><label class="choice"><input name="check_40" type="checkbox" value="Другое / не знаю"/><span>Другое / не знаю</span></label></div></div>
+
+<div class="checkgroup"><div class="group-title">Отметьте подходящие варианты</div><div class="choices"><label class="choice"><input name="check_42" type="checkbox" value="Светлый"/><span>Светлый</span></label><label class="choice"><input name="check_42" type="checkbox" value="Тёмный"/><span>Тёмный</span></label><label class="choice"><input name="check_42" type="checkbox" value="Тёплый"/><span>Тёплый</span></label><label class="choice"><input name="check_42" type="checkbox" value="Прохладный"/><span>Прохладный</span></label><label class="choice"><input name="check_42" type="checkbox" value="Уютный"/><span>Уютный</span></label><label class="choice"><input name="check_42" type="checkbox" value="Строгий"/><span>Строгий</span></label><label class="choice"><input name="check_42" type="checkbox" value="Спокойный"/><span>Спокойный</span></label><label class="choice"><input name="check_42" type="checkbox" value="Динамичный"/><span>Динамичный</span></label><label class="choice"><input name="check_42" type="checkbox" value="Минималистичный"/><span>Минималистичный</span></label><label class="choice"><input name="check_42" type="checkbox" value="Выразительный"/><span>Выразительный</span></label><label class="choice"><input name="check_42" type="checkbox" value="Элегантный"/><span>Элегантный</span></label><label class="choice"><input name="check_42" type="checkbox" value="Домашний"/><span>Домашний</span></label><label class="choice"><input name="check_42" type="checkbox" value="Просторный"/><span>Просторный</span></label><label class="choice"><input name="check_42" type="checkbox" value="Фактурный"/><span>Фактурный</span></label><label class="choice"><input name="check_42" type="checkbox" value="Нейтральный"/><span>Нейтральный</span></label><label class="choice"><input name="check_42" type="checkbox" value="Смелый"/><span>Смелый</span></label></div></div>
+<div class="q"><label for="q_4_3"><span class="num">04.2</span> Прикрепите 5 интерьеров, которые вам нравятся. Что конкретно привлекает в каждом: цвет, свет, материалы, мебель, композиция, детали?</label><textarea id="q_4_3" name="q_4.3" placeholder="Ваш ответ..." rows="2"></textarea><div class="question-upload"><label class="file-pick"><span aria-hidden="true">＋</span>Добавить фотографии-референсы<input id="upload_q_4_3" name="upload_q_4_3" type="file" multiple accept="image/*,.pdf,.doc,.docx,.jpg,.jpeg,.png,.webp"/></label><div class="upload-hint">Выберите несколько изображений понравившихся интерьеров</div><div class="upload-files" id="upload_q_4_3_list" aria-live="polite"></div></div></div>
+
+<div class="q"><label for="q_4_5"><span class="num">04.3</span> Какие цвета вы любите? Какие цвета или оттенки категорически не хотите видеть?</label><textarea id="q_4_5" name="q_4.5" placeholder="Ваш ответ..." rows="2"></textarea></div>
+
+<div class="checkgroup"><div class="group-title">Отметьте подходящие варианты</div><div class="choices"><label class="choice"><input name="check_47" type="checkbox" value="Монохромная, близкие оттенки"/><span>Монохромная, близкие оттенки</span></label><label class="choice"><input name="check_47" type="checkbox" value="Контрастная"/><span>Контрастная</span></label><label class="choice"><input name="check_47" type="checkbox" value="Нейтральная с небольшими акцентами"/><span>Нейтральная с небольшими акцентами</span></label><label class="choice"><input name="check_47" type="checkbox" value="Насыщенная и цветная"/><span>Насыщенная и цветная</span></label><label class="choice"><input name="check_47" type="checkbox" value="Природная / землистая"/><span>Природная / землистая</span></label><label class="choice"><input name="check_47" type="checkbox" value="Нужна помощь дизайнера"/><span>Нужна помощь дизайнера</span></label></div></div>
+<div class="q"><label for="q_4_7"><span class="num">04.4</span> Какие материалы и фактуры вам нравятся?</label><textarea id="q_4_7" name="q_4.7" placeholder="Напишите название или опишите материал..." rows="2"></textarea><div class="question-upload"><label class="file-pick"><span aria-hidden="true">＋</span>Добавить фото материала<input id="upload_q_4_7" name="upload_q_4_7" type="file" multiple accept="image/*,.jpg,.jpeg,.png,.webp"/></label><div class="upload-hint">Если не знаете название материала, прикрепите его фотографию или образец.</div><div class="upload-files" id="upload_q_4_7_list" aria-live="polite"></div></div></div>
+<div class="checkgroup"><div class="group-title">Отметьте подходящие варианты</div><div class="choices"><label class="choice"><input name="check_49" type="checkbox" value="Натуральное дерево"/><span>Натуральное дерево</span></label><label class="choice"><input name="check_49" type="checkbox" value="Натуральный камень"/><span>Натуральный камень</span></label><label class="choice"><input name="check_49" type="checkbox" value="Керамогранит"/><span>Керамогранит</span></label><label class="choice"><input name="check_49" type="checkbox" value="Стекло"/><span>Стекло</span></label><label class="choice"><input name="check_49" type="checkbox" value="Металл"/><span>Металл</span></label><label class="choice"><input name="check_49" type="checkbox" value="Штукатурка / микроцемент"/><span>Штукатурка / микроцемент</span></label><label class="choice"><input name="check_49" type="checkbox" value="Текстиль / мягкие панели"/><span>Текстиль / мягкие панели</span></label><label class="choice"><input name="check_49" type="checkbox" value="Кожа"/><span>Кожа</span></label><label class="choice"><input name="check_49" type="checkbox" value="Ротанг / плетение"/><span>Ротанг / плетение</span></label><label class="choice"><input name="check_49" type="checkbox" value="Декоративные панели"/><span>Декоративные панели</span></label><label class="choice"><input name="check_49" type="checkbox" value="Другое"/><span>Другое</span></label></div></div>
+
+
+<div class="checkgroup"><div class="group-title">Отметьте подходящие варианты</div><div class="choices"><label class="choice"><input name="check_52" type="checkbox" value="Прямые формы"/><span>Прямые формы</span></label><label class="choice"><input name="check_52" type="checkbox" value="Скруглённые формы"/><span>Скруглённые формы</span></label><label class="choice"><input name="check_52" type="checkbox" value="Геометрические рисунки"/><span>Геометрические рисунки</span></label><label class="choice"><input name="check_52" type="checkbox" value="Абстрактные рисунки"/><span>Абстрактные рисунки</span></label><label class="choice"><input name="check_52" type="checkbox" value="Выраженная текстура"/><span>Выраженная текстура</span></label><label class="choice"><input name="check_52" type="checkbox" value="Спокойные однотонные поверхности"/><span>Спокойные однотонные поверхности</span></label></div></div>
+<div class="q"><label for="q_4_10"><span class="num">04.5</span> Что больше всего раздражает в нынешнем жилье? Что, наоборот, хотелось бы сохранить или повторить?</label><textarea id="q_4_10" name="q_4.10" placeholder="Ваш ответ..." rows="2"></textarea></div>
+
+</section><section class="section"><h2>05. Функциональные требования и хранение</h2>
+
+
+
+
+
+
+<div class="q"><label for="q_5_7"><span class="num">05.1</span> Какие проблемы хранения в нынешнем жилье нужно решить в первую очередь?</label><textarea id="q_5_7" name="q_5.7" placeholder="Ваш ответ..." rows="2"></textarea></div>
+
+<div class="q"><label for="q_5_8"><span class="num">05.2</span> Какая техника уже есть и должна переехать? Укажите модель или габариты, если известны.</label><textarea id="q_5_8" name="q_5.8" placeholder="Ваш ответ..." rows="2"></textarea></div>
+<div class="q"><label for="q_5_9"><span class="num">05.3</span> Какую технику планируете приобрести? Отметьте обязательную и желательную.</label><textarea id="q_5_9" name="q_5.9" placeholder="Ваш ответ..." rows="2"></textarea></div>
+<div class="checkgroup"><div class="group-title">Отметьте подходящие варианты</div><div class="choices"><label class="choice"><input name="check_66" type="checkbox" value="Посудомоечная машина"/><span>Посудомоечная машина</span></label><label class="choice"><input name="check_66" type="checkbox" value="Духовой шкаф"/><span>Духовой шкаф</span></label><label class="choice"><input name="check_66" type="checkbox" value="СВЧ"/><span>СВЧ</span></label><label class="choice"><input name="check_66" type="checkbox" value="Варочная панель"/><span>Варочная панель</span></label><label class="choice"><input name="check_66" type="checkbox" value="Холодильник / морозильник"/><span>Холодильник / морозильник</span></label><label class="choice"><input name="check_66" type="checkbox" value="Кофемашина"/><span>Кофемашина</span></label><label class="choice"><input name="check_66" type="checkbox" value="Винный шкаф"/><span>Винный шкаф</span></label><label class="choice"><input name="check_66" type="checkbox" value="Измельчитель отходов"/><span>Измельчитель отходов</span></label><label class="choice"><input name="check_66" type="checkbox" value="Фильтр питьевой воды"/><span>Фильтр питьевой воды</span></label><label class="choice"><input name="check_66" type="checkbox" value="Робот-пылесос"/><span>Робот-пылесос</span></label><label class="choice"><input name="check_66" type="checkbox" value="Стиральная машина"/><span>Стиральная машина</span></label><label class="choice"><input name="check_66" type="checkbox" value="Сушильная машина"/><span>Сушильная машина</span></label><label class="choice"><input name="check_66" type="checkbox" value="Телевизоры"/><span>Телевизоры</span></label><label class="choice"><input name="check_66" type="checkbox" value="Проектор / экран"/><span>Проектор / экран</span></label><label class="choice"><input name="check_66" type="checkbox" value="Игровая приставка"/><span>Игровая приставка</span></label><label class="choice"><input name="check_66" type="checkbox" value="Другое"/><span>Другое</span></label></div></div>
+
+
+<div class="q"><label for="q_5_12"><span class="num">05.4</span> Нужны ли рабочие места? Укажите число мониторов, компьютеров, принтеров, документов и дополнительного хранения.</label><textarea id="q_5_12" name="q_5.12" placeholder="Ваш ответ..." rows="2"></textarea></div>
+
+</section><section class="section"><h2>06. Техническое оснащение и инженерия</h2>
+
+<div class="checkgroup"><div class="group-title">Отметьте подходящие варианты</div><div class="choices"><label class="choice"><input name="check_73" type="checkbox" value="Общий потолочный свет"/><span>Общий потолочный свет</span></label><label class="choice"><input name="check_73" type="checkbox" value="Трековые системы"/><span>Трековые системы</span></label><label class="choice"><input name="check_73" type="checkbox" value="Встроенные точечные светильники"/><span>Встроенные точечные светильники</span></label><label class="choice"><input name="check_73" type="checkbox" value="Накладные светильники"/><span>Накладные светильники</span></label><label class="choice"><input name="check_73" type="checkbox" value="Подвесы / люстры"/><span>Подвесы / люстры</span></label><label class="choice"><input name="check_73" type="checkbox" value="Настенные бра"/><span>Настенные бра</span></label><label class="choice"><input name="check_73" type="checkbox" value="Торшеры / настольные лампы"/><span>Торшеры / настольные лампы</span></label><label class="choice"><input name="check_73" type="checkbox" value="Декоративная подсветка"/><span>Декоративная подсветка</span></label><label class="choice"><input name="check_73" type="checkbox" value="Подсветка мебели и ниш"/><span>Подсветка мебели и ниш</span></label><label class="choice"><input name="check_73" type="checkbox" value="Ночная навигационная подсветка"/><span>Ночная навигационная подсветка</span></label></div></div>
+<div class="q"><label for="q_6_1"><span class="num">06.1</span> Нужны ли диммеры и отдельные сценарии освещения? Какие сценарии: уборка, вечер, чтение, просмотр ТВ, ночной режим?</label><textarea id="q_6_1" name="q_6.1" placeholder="Ваш ответ..." rows="2"></textarea></div>
+<div class="q"><label for="q_6_2"><span class="num">06.2</span> Есть ли пожелания по розеткам: у кровати, рабочего стола, ТВ, кухонного фартука, зеркала, в кладовой? Укажите количество и места.</label><textarea id="q_6_2" name="q_6.2" placeholder="Ваш ответ..." rows="2"></textarea></div>
+
+
+<div class="q"><label for="q_6_4"><span class="num">06.3</span> Кондиционирование и вентиляция: что рассматриваете?</label><textarea id="q_6_4" name="q_6.4" placeholder="Ваш ответ..." rows="2"></textarea></div>
+<div class="checkgroup"><div class="group-title">Отметьте подходящие варианты</div><div class="choices"><label class="choice"><input name="check_79" type="checkbox" value="Настенные кондиционеры"/><span>Настенные кондиционеры</span></label><label class="choice"><input name="check_79" type="checkbox" value="Канальная система"/><span>Канальная система</span></label><label class="choice"><input name="check_79" type="checkbox" value="Бризер / приточная установка"/><span>Бризер / приточная установка</span></label><label class="choice"><input name="check_79" type="checkbox" value="Рекуперация"/><span>Рекуперация</span></label><label class="choice"><input name="check_79" type="checkbox" value="Существующей вентиляции достаточно"/><span>Существующей вентиляции достаточно</span></label><label class="choice"><input name="check_79" type="checkbox" value="Нужна консультация специалиста"/><span>Нужна консультация специалиста</span></label></div></div>
+<div class="q"><label for="q_6_5"><span class="num">06.4</span> Нужен ли тёплый пол? Укажите помещения и зоны.</label><textarea id="q_6_5" name="q_6.5" placeholder="Ваш ответ..." rows="2"></textarea></div>
+
+
+
+
+<div class="checkgroup"><div class="group-title">Отметьте подходящие варианты</div><div class="choices"><label class="choice"><input name="check_85" type="checkbox" value="Сценарии освещения"/><span>Сценарии освещения</span></label><label class="choice"><input name="check_85" type="checkbox" value="Управление климатом"/><span>Управление климатом</span></label><label class="choice"><input name="check_85" type="checkbox" value="Управление шторами"/><span>Управление шторами</span></label><label class="choice"><input name="check_85" type="checkbox" value="Мультимедиа"/><span>Мультимедиа</span></label><label class="choice"><input name="check_85" type="checkbox" value="Голосовое управление"/><span>Голосовое управление</span></label><label class="choice"><input name="check_85" type="checkbox" value="Электрозамки / домофон"/><span>Электрозамки / домофон</span></label><label class="choice"><input name="check_85" type="checkbox" value="Датчики протечки"/><span>Датчики протечки</span></label><label class="choice"><input name="check_85" type="checkbox" value="Датчики движения"/><span>Датчики движения</span></label><label class="choice"><input name="check_85" type="checkbox" value="Другое"/><span>Другое</span></label><label class="choice"><input name="check_85" type="checkbox" value="Не требуется / обсудить"/><span>Не требуется / обсудить</span></label></div></div>
+
+<div class="checkgroup"><div class="group-title">Отметьте подходящие варианты</div><div class="choices"><label class="choice"><input name="check_87" type="checkbox" value="Видеодомофон"/><span>Видеодомофон</span></label><label class="choice"><input name="check_87" type="checkbox" value="Видеонаблюдение"/><span>Видеонаблюдение</span></label><label class="choice"><input name="check_87" type="checkbox" value="Охранная сигнализация"/><span>Охранная сигнализация</span></label><label class="choice"><input name="check_87" type="checkbox" value="Пожарные датчики"/><span>Пожарные датчики</span></label><label class="choice"><input name="check_87" type="checkbox" value="Датчики протечки"/><span>Датчики протечки</span></label><label class="choice"><input name="check_87" type="checkbox" value="Сейф"/><span>Сейф</span></label><label class="choice"><input name="check_87" type="checkbox" value="Дополнительные меры безопасности детей"/><span>Дополнительные меры безопасности детей</span></label></div></div>
+
+
+</section><section class="section"><h2>07. Пожелания по помещениям</h2>
+
+<div class="checkgroup"><div class="group-title">Отметьте подходящие варианты</div><div class="choices"><label class="choice"><input name="check_92" type="checkbox" value="Закрытый шкаф для верхней одежды"/><span>Закрытый шкаф для верхней одежды</span></label><label class="choice"><input name="check_92" type="checkbox" value="Открытая вешалка / крючки"/><span>Открытая вешалка / крючки</span></label><label class="choice"><input name="check_92" type="checkbox" value="Обувница"/><span>Обувница</span></label><label class="choice"><input name="check_92" type="checkbox" value="Место для сидения"/><span>Место для сидения</span></label><label class="choice"><input name="check_92" type="checkbox" value="Зеркало в полный рост"/><span>Зеркало в полный рост</span></label><label class="choice"><input name="check_92" type="checkbox" value="Хранение сезонных вещей"/><span>Хранение сезонных вещей</span></label><label class="choice"><input name="check_92" type="checkbox" value="Место для коляски / самоката / велосипеда"/><span>Место для коляски / самоката / велосипеда</span></label><label class="choice"><input name="check_92" type="checkbox" value="Хранение хозяйственных принадлежностей"/><span>Хранение хозяйственных принадлежностей</span></label><label class="choice"><input name="check_92" type="checkbox" value="Консоль / полка для мелочей"/><span>Консоль / полка для мелочей</span></label><label class="choice"><input name="check_92" type="checkbox" value="Другое"/><span>Другое</span></label></div></div>
+
+
+
+
+<div class="q"><label for="q_7_4"><span class="num">07.1</span> Предпочтительная конфигурация кухни:</label><textarea id="q_7_4" name="q_7.4" placeholder="Ваш ответ..." rows="2"></textarea></div>
+<div class="checkgroup"><div class="group-title">Отметьте подходящие варианты</div><div class="choices"><label class="choice"><input name="check_98" type="checkbox" value="Прямая"/><span>Прямая</span></label><label class="choice"><input name="check_98" type="checkbox" value="Г-образная"/><span>Г-образная</span></label><label class="choice"><input name="check_98" type="checkbox" value="П-образная"/><span>П-образная</span></label><label class="choice"><input name="check_98" type="checkbox" value="С островом"/><span>С островом</span></label><label class="choice"><input name="check_98" type="checkbox" value="С полуостровом"/><span>С полуостровом</span></label><label class="choice"><input name="check_98" type="checkbox" value="С барной стойкой"/><span>С барной стойкой</span></label><label class="choice"><input name="check_98" type="checkbox" value="Не определились"/><span>Не определились</span></label></div></div>
+
+<div class="checkgroup"><div class="group-title">Отметьте подходящие варианты</div><div class="choices"><label class="choice"><input name="check_100" type="checkbox" value="Верхние шкафы стандартные"/><span>Верхние шкафы стандартные</span></label><label class="choice"><input name="check_100" type="checkbox" value="Шкафы до потолка"/><span>Шкафы до потолка</span></label><label class="choice"><input name="check_100" type="checkbox" value="Высокие колонны"/><span>Высокие колонны</span></label><label class="choice"><input name="check_100" type="checkbox" value="Открытые полки"/><span>Открытые полки</span></label><label class="choice"><input name="check_100" type="checkbox" value="Без верхних шкафов"/><span>Без верхних шкафов</span></label><label class="choice"><input name="check_100" type="checkbox" value="Выдвижные системы / карго"/><span>Выдвижные системы / карго</span></label><label class="choice"><input name="check_100" type="checkbox" value="Отдельная кладовая"/><span>Отдельная кладовая</span></label></div></div>
+
+<div class="q"><label for="q_7_7"><span class="num">07.2</span> Укажите технику, которая обязательна: тип варочной панели и число конфорок, духовой шкаф, СВЧ, ПММ (45/60 см), холодильник, морозильник, вытяжка, кофемашина и др.</label><textarea id="q_7_7" name="q_7.7" placeholder="Ваш ответ..." rows="2"></textarea></div>
+
+
+
+<div class="q"><label for="q_7_10"><span class="num">07.3</span> Сколько посадочных мест нужно ежедневно и максимально при приёме гостей?</label><textarea id="q_7_10" name="q_7.10" placeholder="Ваш ответ..." rows="2"></textarea></div>
+
+
+
+</section><section class="section"><h2>07. Пожелания по помещениям — продолжение</h2>
+
+<div class="q"><label for="q_7_14"><span class="num">07.4</span> Сколько посадочных мест нужно? Какой диван предпочитаете: прямой, угловой, модульный, раскладной, с реклайнером?</label><textarea id="q_7_14" name="q_7.14" placeholder="Ваш ответ..." rows="2"></textarea></div>
+
+
+
+
+<div class="q"><label for="q_7_18"><span class="num">07.5</span> Предпочтительный размер кровати / матраса: ☐ 160 см ☐ 180 см ☐ 200 см ☐ другое: __________</label><textarea id="q_7_18" name="q_7.18" placeholder="Ваш ответ..." rows="2"></textarea></div>
+
+
+
+
+<div class="q"><label for="q_7_22"><span class="num">07.6</span> Для скольких детей и какого возраста проектируется комната? Нужно ли учитывать рост и изменение потребностей с возрастом?</label><textarea id="q_7_22" name="q_7.22" placeholder="Ваш ответ..." rows="2"></textarea></div>
+
+
+
+
+
+
+
+</section><section class="section"><h2>07. Пожелания по помещениям — продолжение</h2>
+
+<div class="q"><label for="q_7_29"><span class="num">07.7</span> Что предпочитаете: ванна, душевая зона или оба варианта? Укажите желаемые размеры, если знаете.</label><textarea id="q_7_29" name="q_7.29" placeholder="Ваш ответ..." rows="2"></textarea></div>
+
+
+<div class="checkgroup"><div class="group-title">Отметьте подходящие варианты</div><div class="choices"><label class="choice"><input name="check_135" type="checkbox" value="Подвесной унитаз"/><span>Подвесной унитаз</span></label><label class="choice"><input name="check_135" type="checkbox" value="Гигиенический душ"/><span>Гигиенический душ</span></label><label class="choice"><input name="check_135" type="checkbox" value="Биде"/><span>Биде</span></label><label class="choice"><input name="check_135" type="checkbox" value="Тропический душ"/><span>Тропический душ</span></label><label class="choice"><input name="check_135" type="checkbox" value="Душевой трап в полу"/><span>Душевой трап в полу</span></label><label class="choice"><input name="check_135" type="checkbox" value="Стеклянная перегородка"/><span>Стеклянная перегородка</span></label><label class="choice"><input name="check_135" type="checkbox" value="Полотенцесушитель"/><span>Полотенцесушитель</span></label><label class="choice"><input name="check_135" type="checkbox" value="Тёплый пол"/><span>Тёплый пол</span></label><label class="choice"><input name="check_135" type="checkbox" value="Бойлер"/><span>Бойлер</span></label><label class="choice"><input name="check_135" type="checkbox" value="Встроенные ниши"/><span>Встроенные ниши</span></label><label class="choice"><input name="check_135" type="checkbox" value="Электрические розетки у зеркала"/><span>Электрические розетки у зеркала</span></label><label class="choice"><input name="check_135" type="checkbox" value="Сауна / хаммам"/><span>Сауна / хаммам</span></label><label class="choice"><input name="check_135" type="checkbox" value="Другое"/><span>Другое</span></label></div></div>
+<div class="q"><label for="q_7_32"><span class="num">07.8</span> Нужны ли стиральная / сушильная машины в санузле? Где удобнее хранить бытовую химию, полотенца и бельё?</label><textarea id="q_7_32" name="q_7.32" placeholder="Ваш ответ..." rows="2"></textarea></div>
+
+
+
+
+
+
+
+
+<div class="q"><label for="q_7_38"><span class="num">07.9</span> Как планируете использовать пространство: хранение, отдых, кабинет, спорт, растения, хозяйственная зона или другое?</label><textarea id="q_7_38" name="q_7.38" placeholder="Ваш ответ..." rows="2"></textarea></div>
+
+</section><section class="section"><h2>08. Бюджет, сроки и приоритеты</h2>
+<div class="fieldtable"><div class="fieldrow"><label>Общий бюджет на реализацию</label><input name="field_148_0" placeholder="Введите ответ" type="text"/></div><div class="fieldrow"><label>Строительные работы и черновые материалы</label><input name="field_148_1" placeholder="Введите ответ" type="text"/></div><div class="fieldrow"><label>Чистовые отделочные материалы</label><input name="field_148_2" placeholder="Введите ответ" type="text"/></div><div class="fieldrow"><label>Мебель (готовая / на заказ)</label><input name="field_148_3" placeholder="Введите ответ" type="text"/></div><div class="fieldrow"><label>Бытовая техника и климат</label><input name="field_148_4" placeholder="Введите ответ" type="text"/></div><div class="fieldrow"><label>Освещение и электрика</label><input name="field_148_5" placeholder="Введите ответ" type="text"/></div><div class="fieldrow"><label>Сантехника</label><input name="field_148_6" placeholder="Введите ответ" type="text"/></div><div class="fieldrow"><label>Текстиль, декор, искусство</label><input name="field_148_7" placeholder="Введите ответ" type="text"/></div><div class="fieldrow"><label>Дизайн-проект / дополнительные услуги</label><input name="field_148_8" placeholder="Введите ответ" type="text"/></div><div class="fieldrow"><label>Резерв на непредвиденные расходы</label><input name="field_148_9" placeholder="Введите ответ" type="text"/></div></div>
+<div class="q"><label for="q_8_1"><span class="num">08.1</span> Какой бюджет является комфортным, а какая сумма — абсолютным максимумом?</label><textarea id="q_8_1" name="q_8.1" placeholder="Ваш ответ..." rows="2"></textarea></div>
+
+<div class="q"><label for="q_8_3"><span class="num">08.2</span> Какие категории для вас приоритетны, а на чём готовы сэкономить?</label><textarea id="q_8_3" name="q_8.3" placeholder="Ваш ответ..." rows="2"></textarea></div>
+
+<div class="q"><label for="q_8_5"><span class="num">08.3</span> Когда планируете начать ремонт и к какой дате хотите въехать?</label><textarea id="q_8_5" name="q_8.5" placeholder="Ваш ответ..." rows="2"></textarea></div>
+
+
+</section><section class="section"><h2>09. Ограничения и особые условия</h2>
+<div class="q"><label for="q_9_1"><span class="num">09.1</span> Есть ли аллергии или повышенная чувствительность к пыли, шерсти, запахам, латексу, бытовой химии, лакокрасочным материалам или определённым тканям?</label><textarea id="q_9_1" name="q_9.1" placeholder="Ваш ответ..." rows="2"></textarea></div>
+
+
+
+<div class="q"><label for="q_9_5"><span class="num">09.2</span> Известны ли ограничения управляющей компании, ТСЖ, застройщика или местных правил по перепланировке, фасаду, кондиционерам, мокрым зонам и шумным работам?</label><textarea id="q_9_5" name="q_9.5" placeholder="Ваш ответ..." rows="2"></textarea></div>
+
+<div class="q"><label for="q_9_7"><span class="num">09.3</span> Есть ли религиозные, культурные или личные требования к интерьеру, ориентации предметов, изображениям, материалам или организации пространства?</label><textarea id="q_9_7" name="q_9.7" placeholder="Ваш ответ..." rows="2"></textarea></div>
+
+
+</section><section class="section"><h2>10. Процесс работы и коммуникация</h2>
+<div class="q"><label for="q_10_1"><span class="num">10.1</span> Кто принимает финальные решения по планировке, стилю, материалам и визуализациям?</label><textarea id="q_10_1" name="q_10.1" placeholder="Ваш ответ..." rows="2"></textarea></div>
+
+
+<div class="q"><label for="q_10_4"><span class="num">10.2</span> Какой формат общения вам удобен?</label><textarea id="q_10_4" name="q_10.4" placeholder="Ваш ответ..." rows="2"></textarea></div>
+<div class="checkgroup"><div class="group-title">Отметьте подходящие варианты</div><div class="choices"><label class="choice"><input name="check_171" type="checkbox" value="Переписка в мессенджере"/><span>Переписка в мессенджере</span></label><label class="choice"><input name="check_171" type="checkbox" value="Телефонные звонки"/><span>Телефонные звонки</span></label><label class="choice"><input name="check_171" type="checkbox" value="Видеовстречи"/><span>Видеовстречи</span></label><label class="choice"><input name="check_171" type="checkbox" value="Личные встречи"/><span>Личные встречи</span></label><label class="choice"><input name="check_171" type="checkbox" value="Электронная почта"/><span>Электронная почта</span></label><label class="choice"><input name="check_171" type="checkbox" value="Общий чат со всеми участниками"/><span>Общий чат со всеми участниками</span></label></div></div>
+
+<div class="checkgroup"><div class="group-title">Отметьте подходящие варианты</div><div class="choices"><label class="choice"><input name="check_173" type="checkbox" value="По завершении каждого этапа"/><span>По завершении каждого этапа</span></label><label class="choice"><input name="check_173" type="checkbox" value="Раз в неделю"/><span>Раз в неделю</span></label><label class="choice"><input name="check_173" type="checkbox" value="Раз в две недели"/><span>Раз в две недели</span></label><label class="choice"><input name="check_173" type="checkbox" value="По запросу"/><span>По запросу</span></label><label class="choice"><input name="check_173" type="checkbox" value="Другой график"/><span>Другой график</span></label></div></div>
+
+<div class="checkgroup"><div class="group-title">Отметьте подходящие варианты</div><div class="choices"><label class="choice"><input name="check_175" type="checkbox" value="Минимально — предложите готовые решения"/><span>Минимально — предложите готовые решения</span></label><label class="choice"><input name="check_175" type="checkbox" value="Средне — согласовывать подборки и образцы"/><span>Средне — согласовывать подборки и образцы</span></label><label class="choice"><input name="check_175" type="checkbox" value="Активно — хочу участвовать в выборе"/><span>Активно — хочу участвовать в выборе</span></label><label class="choice"><input name="check_175" type="checkbox" value="Готов(а) выезжать в салоны и магазины"/><span>Готов(а) выезжать в салоны и магазины</span></label><label class="choice"><input name="check_175" type="checkbox" value="Достаточно фото / ссылок / спецификаций"/><span>Достаточно фото / ссылок / спецификаций</span></label></div></div>
+<div class="q"><label for="q_10_7"><span class="num">10.3</span> Нужен ли авторский надзор? ☐ да ☐ нет ☐ обсудить. Какие задачи ожидаете от дизайнера на этапе реализации?</label><textarea id="q_10_7" name="q_10.7" placeholder="Ваш ответ..." rows="2"></textarea></div>
+
+
+
+</section><section class="section"><h2>11. Итоговые пожелания и материалы</h2>
+<div class="q"><label for="q_11_1"><span class="num">11.1</span> Опишите своими словами, каким вы хотите видеть свой дом. Какие ощущения он должен давать вам каждый день?</label><textarea id="q_11_1" name="q_11.1" placeholder="Ваш ответ..." rows="2"></textarea></div>
+<div class="q"><label for="q_11_2"><span class="num">11.2</span> Назовите три главные задачи, которые интерьер должен решить.</label><textarea id="q_11_2" name="q_11.2" placeholder="Ваш ответ..." rows="2"></textarea></div>
+
+<div class="q"><label for="q_11_4"><span class="num">11.3</span> Есть ли что-то важное, о чём мы не спросили?</label><textarea id="q_11_4" name="q_11.4" placeholder="Ваш ответ..." rows="2"></textarea></div>
+
+<div class="checkgroup"><div class="group-title">Отметьте подходящие варианты</div><div class="choices"><label class="choice"><input name="check_186" type="checkbox" value="План БТИ / технический паспорт"/><span>План БТИ / технический паспорт</span></label><label class="choice"><input name="check_186" type="checkbox" value="План от застройщика"/><span>План от застройщика</span></label><label class="choice"><input name="check_186" type="checkbox" value="Обмерный план"/><span>Обмерный план</span></label><label class="choice"><input name="check_186" type="checkbox" value="Фото и видео объекта"/><span>Фото и видео объекта</span></label><label class="choice"><input name="check_186" type="checkbox" value="Фото существующей мебели и техники"/><span>Фото существующей мебели и техники</span></label><label class="choice"><input name="check_186" type="checkbox" value="Размеры предметов, которые нужно сохранить"/><span>Размеры предметов, которые нужно сохранить</span></label><label class="choice"><input name="check_186" type="checkbox" value="Референсы понравившихся интерьеров"/><span>Референсы понравившихся интерьеров</span></label><label class="choice"><input name="check_186" type="checkbox" value="Референсы интерьеров, которые не нравятся"/><span>Референсы интерьеров, которые не нравятся</span></label><label class="choice"><input name="check_186" type="checkbox" value="Примеры желаемых материалов и цветов"/><span>Примеры желаемых материалов и цветов</span></label><label class="choice"><input name="check_186" type="checkbox" value="Список техники с моделями / габаритами"/><span>Список техники с моделями / габаритами</span></label><label class="choice"><input name="check_186" type="checkbox" value="Список желаемых брендов и магазинов"/><span>Список желаемых брендов и магазинов</span></label><label class="choice"><input name="check_186" type="checkbox" value="Иные документы / ограничения"/><span>Иные документы / ограничения</span></label></div></div>
+
+<div class="fieldtable"><div class="fieldrow"><label>Заказчик</label><input name="field_188_0" placeholder="Введите ответ" type="text"/></div><div class="fieldrow"><label>Дата</label><input name="field_188_1" placeholder="Введите ответ" type="text"/></div><div class="fieldrow"><label>Подпись (при необходимости)</label><input name="field_188_2" placeholder="Введите ответ" type="text"/></div></div>
+</section>
+<div class="section">
+<h2>Дополнительные материалы</h2>
+<p class="note">Выберите файлы, которые хотите приложить к анкете. При отправке через меню общего доступа поддерживаемого браузера можно передать анкету и выбранные файлы вместе.</p>
+<div class="upload"><label>Планы, фотографии, референсы и другие документы<br/><input id="attachments" multiple type="file" accept="image/*,.pdf,.doc,.docx"/></label><div class="note" id="filelist"></div></div>
+<div class="actions"><button class="primary" id="sendBtn" type="button">Отправить анкету (PDF)</button><button class="secondary" type="reset">Очистить анкету</button></div>
+<div class="success" id="success">Файл с ответами подготовлен. Отправьте его вашей дизайн-студии.</div>
+<p class="note">При нажатии анкета автоматически собирается в один PDF-файл с ответами и фотографиями. На телефоне откроется системное меню отправки PDF; на компьютере PDF будет скачан, после чего его можно прикрепить к сообщению дизайнеру.</p>
+</div>
+</form>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js"></script>
+<script>
+const form=document.getElementById('briefForm');
+const pct=document.getElementById('pct'),bar=document.getElementById('bar'),count=document.getElementById('count');
+// Пояснение к любому варианту «Другое» — для checkbox и radio.
+function setupOtherFields(){
+ document.querySelectorAll('.choices').forEach((choices,index)=>{
+  const group=choices.parentElement;
+  if(group.querySelector('.other-answer')) return;
+  const otherChoices=[...choices.querySelectorAll('input[type=checkbox],input[type=radio]')].filter(input=>{
+   const value=(input.value||'').trim().toLowerCase();
+   return /^(другое|другое:.*|другой|другой график|другой вариант|иное|другое.*не знаю)$/.test(value);
+  });
+  if(!otherChoices.length) return;
+  const box=document.createElement('div'); box.className='other-answer';
+  const label=document.createElement('label'); label.textContent='Уточните, пожалуйста, свой вариант';
+  const area=document.createElement('textarea'); area.name='other_detail_'+index; area.rows=2;
+  area.placeholder='Опишите свой вариант или пожелание...';
+  box.append(label,area);
+  choices.insertAdjacentElement('afterend',box);
+  const sync=()=>{
+   const visible=otherChoices.some(input=>input.checked);
+   box.classList.toggle('visible',visible);
+   if(!visible) area.value='';
+   updateProgress();
+  };
+  otherChoices.forEach(input=>input.addEventListener('change',sync));
+  sync();
+ });
+}
+setupOtherFields();
+function updateProgress(){
+ const controls=[...form.querySelectorAll('input:not([type=file]),textarea')].filter(el=>!el.closest('.other-answer') || el.closest('.other-answer').classList.contains('visible'));
+ let done=0,total=0; const radioNames=new Set();
+ controls.forEach(el=>{
+  if(el.type==='radio'){
+   if(radioNames.has(el.name)) return;
+   radioNames.add(el.name); total++;
+   if([...form.querySelectorAll('input[type=radio]')].some(r=>r.name===el.name && r.checked)) done++;
+  } else if(el.type==='checkbox') { total++; if(el.checked) done++; }
+  else { total++; if(el.value.trim()) done++; }
+ });
+ const value=total?Math.round(done/total*100):0;
+ pct.textContent=value+'%';bar.style.width=value+'%';count.textContent=done+' заполнено';
+}
+function syncChoiceStyles(){
+ form.querySelectorAll('.choice').forEach(label=>{
+  const control=label.querySelector('input');
+  label.classList.toggle('selected',!!(control && control.checked));
+ });
+}
+form.addEventListener('input',updateProgress);
+form.addEventListener('change',()=>{updateProgress();syncChoiceStyles();});
+syncChoiceStyles();
+document.getElementById('attachments').addEventListener('change',e=>{document.getElementById('filelist').textContent=[...e.target.files].map(f=>f.name).join(' • ')});
+const questionUploadIds=['upload_q_1_3','upload_q_3_5','upload_q_4_3','upload_q_4_7'];
+questionUploadIds.forEach(id=>{
+ const input=document.getElementById(id);
+ if(!input) return;
+ input.addEventListener('change',()=>{
+  const list=document.getElementById(id+'_list');
+  if(list) list.textContent=[...input.files].map(file=>file.name).join(' • ');
+ });
+});
+function collectAllAttachments(){
+ const all=[];
+ const general=document.getElementById('attachments');
+ if(general) all.push(...general.files);
+ questionUploadIds.forEach(id=>{
+  const input=document.getElementById(id);
+  if(input) all.push(...input.files);
+ });
+ return all;
+}
+function readFileAsDataURL(file){
+ return new Promise(resolve=>{
+  const reader=new FileReader();
+  reader.onload=()=>resolve({name:file.name,type:file.type,data:reader.result});
+  reader.onerror=()=>resolve({name:file.name,type:file.type,data:null});
+  reader.readAsDataURL(file);
+ });
+}
+function escapeHTML(value){
+ return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function makePrintableReport(fileData){
+ const clone=form.cloneNode(true);
+ clone.querySelectorAll('.question-upload input[type=file],#attachments').forEach(el=>el.remove());
+ const generalFiles=(window.__briefFileMap||{})['attachments']||[];
+ if(generalFiles.length){
+  const extra=document.createElement('div');extra.className='section';
+  const title=document.createElement('h2');title.textContent='Дополнительные материалы';extra.append(title);
+  const grid=document.createElement('div');grid.className='print-files';
+  generalFiles.forEach(f=>{
+   if(f.data && f.type.startsWith('image/')){
+    const figure=document.createElement('figure');const img=document.createElement('img');img.src=f.data;img.alt=f.name;
+    const cap=document.createElement('figcaption');cap.textContent=f.name;figure.append(img,cap);grid.append(figure);
+   }else{const p=document.createElement('p');p.textContent='Прикреплён файл: '+f.name;extra.append(p);}
+  });
+  extra.append(grid);clone.append(extra);
+ }
+ clone.querySelectorAll('.question-upload').forEach(el=>{
+  const names=(fileData||[]).filter(f=>f.data && f.type.startsWith('image/'));
+  const inputId=el.querySelector('input')?.id;
+  const selected=(window.__briefFileMap||{})[inputId]||[];
+  const images=selected.filter(f=>f.data && f.type.startsWith('image/'));
+  const namesBlock=document.createElement('div');
+  namesBlock.className='print-files';
+  images.forEach(f=>{
+   const figure=document.createElement('figure');
+   const img=document.createElement('img'); img.src=f.data; img.alt=f.name;
+   const cap=document.createElement('figcaption'); cap.textContent=f.name;
+   figure.append(img,cap); namesBlock.append(figure);
+  });
+  selected.filter(f=>!f.type.startsWith('image/')).forEach(f=>{
+   const p=document.createElement('p');p.textContent='Прикреплён файл: '+f.name;namesBlock.append(p);
+  });
+  el.replaceWith(namesBlock);
+ });
+ clone.querySelectorAll('textarea').forEach(el=>{
+  const p=document.createElement('div');p.className='print-answer';
+  p.textContent=el.value.trim()||'Не заполнено';
+  el.replaceWith(p);
+ });
+ clone.querySelectorAll('input:not([type=file])').forEach(el=>{
+  if(el.type==='checkbox'||el.type==='radio'){
+   const label=el.closest('label');
+   if(label){if(!el.checked) label.remove();else {label.classList.add('print-selected');el.remove();}}
+  }else{
+   const p=document.createElement('div');p.className='print-answer';
+   p.textContent=el.value||'Не заполнено';el.replaceWith(p);
+  }
+ });
+ clone.querySelectorAll('select').forEach(el=>{
+  const p=document.createElement('div');p.className='print-answer';p.textContent=el.value||'Не заполнено';el.replaceWith(p);
+ });
+ clone.querySelectorAll('.actions,.success').forEach(el=>el.remove());
+ const wrapper=document.createElement('div');
+ wrapper.innerHTML='<header class="pdf-head"><div>INTERIOR DESIGN • CLIENT BRIEF</div><h1>Заполненная анкета клиента</h1><p>Дата формирования: '+escapeHTML(new Date().toLocaleDateString('ru-RU'))+'</p></header>';
+ wrapper.append(clone);
+ const style=`<style>
+ @page{size:A4;margin:14mm}
+ *{box-sizing:border-box}body{margin:0;color:#283238;font:12px/1.45 Arial,sans-serif}
+ .pdf-head{border-bottom:2px solid #92785f;padding:0 0 12px;margin-bottom:16px}
+ .pdf-head h1{font-size:23px;margin:6px 0}.pdf-head div{font-size:9px;letter-spacing:2px;color:#92785f}
+ .section{border:1px solid #ddd7cf;border-radius:8px;padding:14px;margin:12px 0;break-inside:auto}
+ h2{font-size:17px;margin:0 0 10px;color:#574735}h3{font-size:14px;color:#92785f;margin:18px 0 8px}
+ .q,.checkgroup{padding:9px 0;border-bottom:1px solid #eee}
+ .q>label,.group-title{font-weight:bold;display:block;margin-bottom:6px}
+ .num{color:#92785f}.print-answer{white-space:pre-wrap;border:1px solid #e3ded7;border-radius:5px;padding:7px;min-height:25px;margin:4px 0 6px}
+ .choices{display:flex;flex-wrap:wrap;gap:5px}.choice{background:#f5f2ee;padding:4px 7px;border-radius:4px;font-size:11px}
+ .choice input{display:none}.print-files{display:flex;flex-wrap:wrap;gap:8px;margin:7px 0}
+ .print-files figure{width:31%;margin:0;break-inside:avoid}.print-files img{width:100%;max-height:180px;object-fit:contain;border:1px solid #ddd}
+ figcaption{font-size:9px;overflow-wrap:anywhere}.intro,.note{font-size:10px;color:#555}
+ .instruction-list{font-size:10px}.toolbar{display:none}
+ </style>`;
+ return '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+style+'</head><body>'+wrapper.innerHTML+'</body></html>';
+}
+async function sendPDFOnly(){
+ const button=document.getElementById('sendBtn');
+ const success=document.getElementById('success');
+ button.disabled=true; button.textContent='Готовим PDF…';
+ try{
+  if(typeof html2pdf==='undefined') throw new Error('Не удалось загрузить модуль создания PDF. Проверьте подключение к интернету и повторите попытку.');
+  const all=collectAllAttachments();
+  const fileData=await Promise.all(all.map(readFileAsDataURL));
+  window.__briefFileMap={};
+  questionUploadIds.forEach(id=>{
+   const input=document.getElementById(id);
+   window.__briefFileMap[id]=input?[...input.files].map(file=>fileData.find(f=>f.name===file.name && f.type===file.type)).filter(Boolean):[];
+  });
+  const general=[...document.getElementById('attachments').files];
+  window.__briefFileMap['attachments']=general.map(file=>fileData.find(f=>f.name===file.name && f.type===file.type)).filter(Boolean);
+  const report=makePrintableReport(fileData);
+  const parsed=new DOMParser().parseFromString(report,'text/html');
+  const page=document.createElement('div');
+  page.innerHTML=parsed.body.innerHTML;
+  parsed.head.querySelectorAll('style').forEach(st=>page.insertBefore(st.cloneNode(true),page.firstChild));
+  page.style.width='182mm'; page.style.margin='0 auto'; page.style.background='#fff';
+  document.body.appendChild(page);
+  try{
+   const blob=await html2pdf().set({
+    margin:[10,12,12,12],
+    filename:'Заполненная_анкета_клиента.pdf',
+    image:{type:'jpeg',quality:0.96},
+    html2canvas:{scale:2,useCORS:true,allowTaint:false,backgroundColor:'#ffffff',logging:false,windowWidth:900},
+    jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
+    pagebreak:{mode:['css','legacy'],avoid:['figure','.q h3']}
+   }).from(page).outputPdf('blob');
+   const pdfFile=new File([blob],'Заполненная_анкета_клиента.pdf',{type:'application/pdf'});
+   if(navigator.share && navigator.canShare && navigator.canShare({files:[pdfFile]})){
+    await navigator.share({files:[pdfFile],title:'Заполненная анкета клиента'});
+    success.textContent='PDF подготовлен. Выберите приложение и получателя в системном меню отправки.';
+   }else{
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download='Заполненная_анкета_клиента.pdf';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+    success.textContent='Готовый PDF скачан. Прикрепите этот файл к сообщению дизайнеру.';
+   }
+   success.style.display='block';
+  }finally{page.remove();}
+ }catch(error){
+  console.error(error);
+  alert(error && error.message ? error.message : 'Не удалось подготовить PDF. Попробуйте ещё раз.');
+ }finally{
+  button.disabled=false;button.textContent='Отправить анкету (PDF)';
+ }
+}
+document.getElementById('sendBtn').addEventListener('click',sendPDFOnly);
+form.addEventListener('reset',()=>setTimeout(updateProgress,50));
+updateProgress();
+</script>
+</body></html>
